@@ -173,11 +173,18 @@ set_env STORAGE_LOCAL_PATH /data/attachments
 set_env ENABLE_BANKING_PRIVATE_KEY_FILE "${ENABLE_BANKING_PRIVATE_KEY_FILE:-/data/secrets/enable_banking_private.pem}"
 set_env TRUSTED_PROXY_HOPS "${TRUSTED_PROXY_HOPS:-1}"
 
-for dir in /data/attachments /data/secrets /data/celery /tmp/securo; do
+for dir in /data/attachments /data/backups /data/secrets /data/celery /tmp/securo; do
     install -d "$dir"
     if [ "$(stat -c %u:%g "$dir")" != "${PUID}:${PGID}" ]; then
         chown -R "${PUID}:${PGID}" "$dir"
     fi
 done
+
+# The backend writes its backups to a fixed path, which lies outside the volume.
+if [ ! -L /app/data/backups ]; then
+    install -d /app/data
+    rm -rf /app/data/backups
+    ln -s /data/backups /app/data/backups
+fi
 
 log "Securo ${SECURO_VERSION}, running as ${PUID}:${PGID}"
