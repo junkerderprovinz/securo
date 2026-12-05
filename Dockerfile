@@ -89,7 +89,7 @@ ARG SOUPSIEVE_VERSION=4.1.4
 # renovate: datasource=pypi depName=pillow
 ARG PILLOW_VERSION=13.0.0
 # renovate: datasource=pypi depName=opentelemetry-api
-ARG OPENTELEMETRY_API_VERSION=1.45.2
+ARG OPENTELEMETRY_API_VERSION=1.45.3
 # renovate: datasource=pypi depName=pip
 ARG PIP_VERSION=26.3
 RUN pip install --no-cache-dir --no-deps "pip==${PIP_VERSION}" "PyJWT==${PYJWT_VERSION}" "certifi==${CERTIFI_VERSION}" \
