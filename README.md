@@ -139,7 +139,7 @@ A few things worth knowing:
 
 - **Passkeys need HTTPS on a domain.** Browsers refuse them on `http://192.168.1.10:3000`. Put Securo behind your reverse proxy with a certificate, or skip passkeys and use a password with two-factor codes.
 - **Behind a reverse proxy,** set **Trusted proxies** to `2`, so the login rate limit counts each visitor on its own instead of all of them as your proxy.
-- **Backups:** with the built-in database, stop the container and copy the appdata folder. With your own PostgreSQL, back up the `securo` database the way you back up the others.
+- **Backups:** with the built-in database, stop the container and copy the appdata folder. With your own PostgreSQL, back up the `securo` database the way you back up the others. The backups Securo makes itself go to `backups` in the appdata folder, so they outlast a recreated container. The app still says they only last with `BACKUP_HOST_PATH` set. With this image you can ignore that.
 
 ### Other Docker hosts
 
