@@ -10,7 +10,7 @@
 # The component versions live only here, where Renovate bumps them. Backend and
 # frontend are released together upstream and share the version.
 # renovate: datasource=docker depName=ghcr.io/securo-finance/securo-backend
-ARG SECURO_VERSION=0.25.0
+ARG SECURO_VERSION=0.25.0@sha256:bce52e4a8dde69304ca501031800b788d1cc59a3c7675363f68b614ef5bb5033
 ARG POSTGRES_MAJOR=16
 # renovate: datasource=github-releases depName=just-containers/s6-overlay versioning=loose
 ARG S6_OVERLAY_VERSION=3.2.3.2
