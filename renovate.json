@@ -17,7 +17,8 @@
       "labels": [
         "upstream-bump"
       ],
-      "automerge": false
+      "automerge": false,
+      "pinDigests": false
     },
     {
       "description": "FastAPI's telemetry calls opentelemetry's _logs.get_logger with the signature from before 1.46, so every request fails on 1.46 and later",
