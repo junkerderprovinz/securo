@@ -36,6 +36,14 @@ LABEL org.opencontainers.image.title="Securo" \
       io.github.junkerderprovinz.securo.upstream-version="${SECURO_VERSION}" \
       maintainer="junkerderprovinz"
 
+LABEL homepage.group="Productivity" \
+      homepage.name="Securo" \
+      homepage.icon="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/securo/icon.png" \
+      homepage.description="Personal finance manager" \
+      glance.name="Securo" \
+      glance.icon="https://raw.githubusercontent.com/junkerderprovinz/unraid-apps/main/securo/icon.png" \
+      glance.description="Personal finance manager"
+
 # pipefail, so a failing curl in `curl | tar` stops the build.
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
