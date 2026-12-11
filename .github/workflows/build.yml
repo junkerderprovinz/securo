@@ -182,10 +182,31 @@ jobs:
           has_account 8082
           grep -q 'Created database "securo"' <<< "$(docker logs securo-ext 2>&1)" \
             || { echo "::error::The securo database was not created"; exit 1; }
-          if docker exec securo-ext sh -c 'pgrep -x postgres || pgrep -x redis-server' >/dev/null; then
+          if docker exec securo-ext sh -c 'pgrep -x postgres || pgrep -x redis-server || pgrep -f mcp_server.main' >/dev/null; then
             echo "::error::A built-in service runs although it is switched off"
             exit 1
           fi
+
+      # The agents call the MCP server for every tool, so with agents on it has
+      # to answer inside the container and the backend has to mount their API.
+      - name: "Smoke test: AI agents with the built-in MCP server"
+        run: |
+          . /tmp/smoke.sh
+          trap 'docker rm -f securo-agents >/dev/null 2>&1 || true' EXIT
+          docker run -d --name securo-agents -p 8083:8080 \
+            -e BUILTIN_POSTGRES=true -e BUILTIN_REDIS=true -e AGENTS_ENABLED=true securo:smoke
+          wait_health securo-agents 8083
+          register_and_add_account 8083
+          for i in $(seq 1 60); do
+            docker exec securo-agents curl -fsS -o /dev/null http://127.0.0.1:8765/health 2>/dev/null && break
+            sleep 1
+          done
+          docker exec securo-agents curl -fsS -o /dev/null http://127.0.0.1:8765/health \
+            || { docker logs securo-agents 2>&1 | tail -60; echo "::error::The MCP server does not answer"; exit 1; }
+          [ "$(docker exec securo-agents cat /run/s6/container_environment/AGENTS_BUILTIN_MCP_URL)" = http://127.0.0.1:8765/mcp ] \
+            || { echo "::error::The backend does not point at the built-in MCP server"; exit 1; }
+          curl -fsS -o /dev/null -H "Authorization: Bearer $(token 8083)" http://127.0.0.1:8083/api/agents/info \
+            || { echo "::error::The agents API is not mounted"; exit 1; }
 
       - name: "Smoke test: a PostgreSQL without pgvector gets one clear line"
         run: |

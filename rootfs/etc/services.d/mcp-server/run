@@ -1,0 +1,15 @@
+#!/command/with-contenv bash
+# shellcheck shell=bash
+# The MCP server the AI agents call for every tool over your data. Upstream runs
+# it as its own container. Here it listens on the loopback next to the API.
+
+if [ "${AGENTS_ENABLED}" != true ]; then
+    s6-svc -O .
+    exit 0
+fi
+
+until [ -f /run/securo/migrated ]; do sleep 2; done
+cd /app || exit 1
+
+exec gosu "${PUID:-99}:${PGID:-100}" env HOME=/tmp/securo \
+    uvicorn mcp_server.main:app --host 127.0.0.1 --port 8765 --no-access-log

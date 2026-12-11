@@ -173,7 +173,16 @@ set_env STORAGE_LOCAL_PATH /data/attachments
 set_env ENABLE_BANKING_PRIVATE_KEY_FILE "${ENABLE_BANKING_PRIVATE_KEY_FILE:-/data/secrets/enable_banking_private.pem}"
 set_env TRUSTED_PROXY_HOPS "${TRUSTED_PROXY_HOPS:-1}"
 
-for dir in /data/attachments /data/backups /data/secrets /data/celery /tmp/securo; do
+# Uploaded knowledge and the downloaded embedding model would otherwise sit in
+# the container and vanish with every update.
+set_env AGENTS_BUILTIN_MCP_URL "${AGENTS_BUILTIN_MCP_URL:-http://127.0.0.1:8765/mcp}"
+set_env AGENTS_KNOWLEDGE_STORAGE_PATH "${AGENTS_KNOWLEDGE_STORAGE_PATH:-/data/agents/knowledge}"
+set_env AGENTS_EMBEDDING_NATIVE_CACHE_DIR "${AGENTS_EMBEDDING_NATIVE_CACHE_DIR:-/data/agents/embedding-models}"
+if [ "${AGENTS_ENABLED:-false}" = true ]; then
+    log "AI agents: on, with the MCP server on 127.0.0.1:8765"
+fi
+
+for dir in /data/attachments /data/backups /data/secrets /data/celery /data/agents /tmp/securo; do
     install -d "$dir"
     if [ "$(stat -c %u:%g "$dir")" != "${PUID}:${PGID}" ]; then
         chown -R "${PUID}:${PGID}" "$dir"

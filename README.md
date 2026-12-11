@@ -199,8 +199,9 @@ All of this stays off until you fill in the fields. Each provider switches itsel
 | US and other banks | **SimpleFIN** set to `true` | A setup token from the [SimpleFIN Bridge](https://bridge.simplefin.org/), pasted into Securo under Accounts |
 | Brazilian banks | **Pluggy client ID** and **Pluggy client secret** | [dashboard.pluggy.ai](https://dashboard.pluggy.ai) |
 | Single sign-on | **OIDC** set to `true`, plus discovery URL, client ID and secret | Your provider, such as Authentik or Pocket ID. The redirect URI is your **App address** followed by `/api/auth/oidc/callback` |
+| AI assistant | **AI agents** set to `true`, then an AI provider under Agents in Securo | A local model through [Ollama](https://ollama.com) (its address, such as `http://192.168.x.x:11434`), or a key from OpenAI, Anthropic or any OpenAI-compatible service. The MCP server the agents use runs inside the container |
 
-Every other setting from upstream's [`.env.example`](https://github.com/securo-finance/securo/blob/main/.env.example) works as a container variable with the same name, so `PLUGINS_ENABLED=true` opens the plugin catalog. Plugins with code and the optional AI agents need upstream's extra containers and are not part of this image yet.
+Every other setting from upstream's [`.env.example`](https://github.com/securo-finance/securo/blob/main/.env.example) works as a container variable with the same name, so `PLUGINS_ENABLED=true` opens the plugin catalog. Plugins with code need upstream's plugin runner, which is not part of this image yet.
 
 <br>
 
