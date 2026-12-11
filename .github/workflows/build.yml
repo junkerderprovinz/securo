@@ -182,7 +182,7 @@ jobs:
           has_account 8082
           grep -q 'Created database "securo"' <<< "$(docker logs securo-ext 2>&1)" \
             || { echo "::error::The securo database was not created"; exit 1; }
-          if docker exec securo-ext sh -c 'pgrep -x postgres || pgrep -x redis-server || pgrep -f mcp_server.main' >/dev/null; then
+          if docker exec securo-ext sh -c 'pgrep -x postgres || pgrep -x redis-server || pgrep -f "[m]cp_server.main"' >/dev/null; then
             echo "::error::A built-in service runs although it is switched off"
             exit 1
           fi
