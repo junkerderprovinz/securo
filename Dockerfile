@@ -104,7 +104,7 @@ ARG CRYPTOGRAPHY_VERSION=51.0.1
 # renovate: datasource=pypi depName=pyOpenSSL
 ARG PYOPENSSL_VERSION=26.5.1
 # renovate: datasource=pypi depName=pip
-ARG PIP_VERSION=26.3
+ARG PIP_VERSION=26.3.1
 RUN pip install --no-cache-dir --no-deps "pip==${PIP_VERSION}" "PyJWT==${PYJWT_VERSION}" "certifi==${CERTIFI_VERSION}" \
         "urllib3==${URLLIB3_VERSION}" "pypdf==${PYPDF_VERSION}" "dnspython==${DNSPYTHON_VERSION}" \
         "pyasn1==${PYASN1_VERSION}" "soupsieve==${SOUPSIEVE_VERSION}" "pillow==${PILLOW_VERSION}" \
