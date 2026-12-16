@@ -86,7 +86,7 @@ ARG PYJWT_VERSION=2.15.1
 # renovate: datasource=pypi depName=certifi
 ARG CERTIFI_VERSION=2026.11.20
 # renovate: datasource=pypi depName=urllib3
-ARG URLLIB3_VERSION=2.8.0
+ARG URLLIB3_VERSION=2.8.1
 # renovate: datasource=pypi depName=pypdf
 ARG PYPDF_VERSION=7.3.1
 # renovate: datasource=pypi depName=dnspython
