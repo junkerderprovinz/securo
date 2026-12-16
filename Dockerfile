@@ -104,7 +104,7 @@ ARG CRYPTOGRAPHY_VERSION=51.0.1
 # renovate: datasource=pypi depName=pyOpenSSL
 ARG PYOPENSSL_VERSION=26.5.1
 # renovate: datasource=pypi depName=filelock
-ARG FILELOCK_VERSION=4.5.3
+ARG FILELOCK_VERSION=4.6.1
 # renovate: datasource=pypi depName=pip
 ARG PIP_VERSION=26.3.1
 RUN pip install --no-cache-dir --no-deps "pip==${PIP_VERSION}" "PyJWT==${PYJWT_VERSION}" "certifi==${CERTIFI_VERSION}" \
