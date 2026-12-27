@@ -84,19 +84,17 @@ If it has earned a place on your server or computer, toss a coin to your knight:
 
 The accounts and amounts in these pictures are made up.
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/securo/main/.github/assets/screenshots/securo-1.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/securo/main/.github/assets/screenshots/securo-1-light.png" alt="The Securo dashboard for December 2026 with the available balance, income, expenses, spending by category and a balance chart" width="100%"></picture></p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/securo/main/.github/assets/screenshots/securo-1.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/securo/main/.github/assets/screenshots/securo-1-light.png" alt="The Securo dashboard for December 2026 with the available balance, income, expenses, spending by category and a balance chart" width="100%"></picture><br>
+  See what you have, what came in and where it went this month.
+</p>
 
-### Your finances, your server
+<br><br>
 
-See what you have, what came in and where it went this month. Budgets show how much is left in each category.
-
-<br>
-
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/securo/main/.github/assets/screenshots/securo-2.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/securo/main/.github/assets/screenshots/securo-2-light.png" alt="The transaction list of Securo for December 2026 with date, description, category, account and amount" width="100%"></picture></p>
-
-### Every cent, in its place
-
-Each booking gets a category and an account, by hand or by your own rules. Search and filters find the one you are looking for.
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/junkerderprovinz/securo/main/.github/assets/screenshots/securo-2.png"><img src="https://raw.githubusercontent.com/junkerderprovinz/securo/main/.github/assets/screenshots/securo-2-light.png" alt="The transaction list of Securo for December 2026 with date, description, category, account and amount" width="100%"></picture><br>
+  Each booking gets a category and an account, by hand or by your own rules.
+</p>
 
 <br>
 
