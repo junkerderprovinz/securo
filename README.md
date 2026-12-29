@@ -17,7 +17,7 @@
 <br>
 
 <p align="center">
-The <b>Securo</b> personal finance manager on Unraid, from a single template. It uses the PostgreSQL
+The <b>Securo</b> personal finance manager in a single container. It uses the PostgreSQL
 and Redis you already run, or brings its own when you have none.
 </p>
 

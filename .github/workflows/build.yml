@@ -345,5 +345,5 @@ jobs:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
           repository: ${{ vars.DOCKERHUB_USERNAME }}/${{ env.IMAGE_NAME }}
-          short-description: "Securo personal finance manager for Unraid in one container, with optional built-in PostgreSQL and Redis."
+          short-description: "Securo personal finance manager in one container, PostgreSQL and Redis built in if you want."
           enable-url-completion: true

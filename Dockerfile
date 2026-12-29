@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.29@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
-# Securo for Unraid: the official backend image with the official frontend's
+# Securo: the official backend image with the official frontend's
 # static build, nginx, the Celery worker and scheduler, and on request a
 # built-in PostgreSQL with pgvector and Redis, all under s6-overlay.
 #
@@ -29,7 +29,7 @@ ARG S6_OVERLAY_VERSION
 ARG TARGETARCH
 
 LABEL org.opencontainers.image.title="Securo" \
-      org.opencontainers.image.description="Securo personal finance manager in one container for Unraid" \
+      org.opencontainers.image.description="Securo personal finance manager in one container, PostgreSQL and Redis built in if you want." \
       org.opencontainers.image.source="https://github.com/junkerderprovinz/securo" \
       org.opencontainers.image.licenses="AGPL-3.0-only" \
       org.opencontainers.image.vendor="junkerderprovinz" \
